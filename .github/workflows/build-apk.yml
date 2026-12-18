@@ -9,24 +9,22 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Android project
-        run: |
-          unzip -q Shestyorka_From_Scratch.zip
-          cd shestyorka_fresh
+      - name: Extract project
+        run: unzip -q Shestyorka_From_Scratch.zip -d source
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -35,11 +33,11 @@ jobs:
 
       - name: Build APK
         run: |
-          cd shestyorka_fresh
+          cd source/shestyorka_fresh
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Shestyorka-APK
-          path: shestyorka_fresh/app/build/outputs/apk/debug/app-debug.apk
+          path: source/shestyorka_fresh/app/build/outputs/apk/debug/app-debug.apk
